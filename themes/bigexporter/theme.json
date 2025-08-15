@@ -1,0 +1,190 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "layout": {
+      "contentSize": "900px",
+      "wideSize": "1200px"
+    },
+    "color": {
+      "defaultDuotone": false,
+      "defaultGradients": false,
+      "defaultPalette": false,
+      "duotone": [
+        {
+          "colors": ["#000000", "#ffffff"],
+          "name": "Black and White",
+          "slug": "black-and-white"
+        },
+        {
+          "colors": ["#0000ff", "#ffffff"],
+          "name": "Primary and White",
+          "slug": "primary-and-white"
+        },
+        {
+          "colors": ["#000099", "#ffffff"],
+          "name": "Secondary and White",
+          "slug": "secondary-and-white"
+        }
+      ],
+      "gradients": [
+        {
+          "gradient": "linear-gradient(0deg, var(--wp--preset--color--dark-green) 0%, var(--wp--preset--color--bright-orange) 100%)",
+          "name": "Dark Green to Bright Orange",
+          "slug": "dark-green-bright-orange"
+        }
+      ],
+      "palette": [
+        {
+          "color": "#ffffff",
+          "name": "Base",
+          "slug": "base"
+        },
+        {
+          "color": "#000000",
+          "name": "Contrast",
+          "slug": "contrast"
+        },
+        {
+          "color": "#0092b8",
+          "name": "Primary",
+          "slug": "primary"
+        },
+        {
+          "color": "#cefafe",
+          "name": "Secondary",
+          "slug": "secondary"
+        },
+        {
+          "color": "#eeeeee",
+          "name": "Neutral",
+          "slug": "neutral"
+        },
+        {
+          "color": "#666666",
+          "name": "Dark Gray",
+          "slug": "dark-gray"
+        }
+      ]
+    },
+    "blocks": {
+      "core/button": {
+        "spacing": {
+          "spacingSizes": [
+            {
+              "name": "xSmall",
+              "size": "5px",
+              "slug": "x-small"
+            },
+            {
+              "name": "Small",
+              "size": "8px",
+              "slug": "small"
+            },
+            {
+              "name": "Medium",
+              "size": "10px",
+              "slug": "medium"
+            },
+            {
+              "name": "Large",
+              "size": "15px",
+              "slug": "large"
+            },
+            {
+              "name": "xLarge",
+              "size": "20px",
+              "slug": "x-large"
+            }
+          ]
+        }
+      }
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "fontFace": [
+            {
+              "fontDisplay": "swap",
+              "fontFamily": "Public Sans",
+              "fontStyle": "normal",
+              "fontWeight": "400",
+              "src": ["file:./assets/fonts/public-sans-v14-latin-regular.woff2"]
+            },
+            {
+              "fontDisplay": "swap",
+              "fontFamily": "Public Sans",
+              "fontStyle": "normal",
+              "fontWeight": "500",
+              "src": ["file:./assets/fonts/public-sans-v14-latin-500.woff2"]
+            },
+            {
+              "fontDisplay": "swap",
+              "fontFamily": "Public Sans",
+              "fontStyle": "normal",
+              "fontWeight": "700",
+              "src": ["file:./assets/fonts/public-sans-v14-latin-700.woff2"]
+            }
+          ],
+          "fontFamily": "Public Sans, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+          "name": "Public Sans",
+          "slug": "public-sans"
+        },
+        {
+          "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif",
+          "name": "System Font",
+          "slug": "system-font"
+        }
+      ]
+    }
+  },
+  "styles": {
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--public-sans)"
+    },
+    "elements": {
+      "heading": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--public-sans)",
+          "fontWeight": "700"
+        }
+      },
+      "h1": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--public-sans)",
+          "fontWeight": "700"
+        }
+      },
+      "h2": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--public-sans)",
+          "fontWeight": "700"
+        }
+      },
+      "h3": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--public-sans)",
+          "fontWeight": "500"
+        }
+      },
+      "h4": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--public-sans)",
+          "fontWeight": "500"
+        }
+      },
+      "h5": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--public-sans)",
+          "fontWeight": "500"
+        }
+      },
+      "h6": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--public-sans)",
+          "fontWeight": "500"
+        }
+      }
+    }
+  }
+}

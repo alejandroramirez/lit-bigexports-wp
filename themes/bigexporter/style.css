@@ -1,0 +1,130 @@
+/*
+Theme Name: Big Exporter
+Description: Child theme of Frost for Big Exporter Inc. - B2B Wholesale Liquidation & Auctions
+Author: Big Exporter Inc.
+Template: frost
+Version: 1.0.0
+License: GPL v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: bigexporter
+*/
+
+
+/* Hide title on front page */
+/* body.home main>article>header {
+    display: none;
+} */
+
+/* Product grid image styling - uniform containers */
+.wp-block-woocommerce-product-collection .wc-block-product-template .wc-block-components-product-image {
+    height: 250px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f9fa;
+}
+
+.wp-block-woocommerce-product-collection .wc-block-product-template .wc-block-components-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+.columns-5.wc-block-product-template .wp-block-post-title{
+    height: 2.5em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Limit to 2 lines */
+    -webkit-box-orient: vertical;
+}
+
+/* Target WordPress generated container classes */
+[class*="wp-container-core-group-is-layout-"] {
+    max-width: none !important;
+    width: 100% !important;
+}
+
+/* Scope only to this collection */
+.sws-featured-product-grid .wc-block-product {
+  background: var(--wp--preset--color--base, #fff);
+  border: 1px solid color-mix(in srgb, var(--wp--preset--color--contrast, #000) 12%, transparent);
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 8px 20px rgba(0,0,0,.06);
+  overflow: hidden;
+  display: flex;            /* internal card structure only */
+  flex-direction: column;   /* internal card structure only */
+  min-height: 100%;
+  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+}
+
+.sws-featured-product-grid .wc-block-product:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 6px rgba(0,0,0,.06), 0 16px 30px rgba(0,0,0,.09);
+  border-color: color-mix(in srgb, var(--wp--preset--color--contrast, #000) 18%, transparent);
+}
+
+/* Image: remove extra whitespace; keep cover behavior */
+.sws-featured-product-grid .wc-block-components-product-image {
+  margin: 0;
+}
+.sws-featured-product-grid .wc-block-components-product-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover; /* aspect ratio is already set inline by the block */
+}
+
+/* Subtle divider under image (uses the next element: the title) */
+.sws-featured-product-grid .wc-block-components-product-image + .wp-block-post-title {
+  border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--contrast, #000) 10%, transparent);
+}
+
+/* Title */
+.sws-featured-product-grid h3.wp-block-post-title {
+  padding: 16px 16px 8px;
+  margin: 0;
+  color: var(--wp--preset--color--contrast, #111);
+}
+
+/* Short description (Product Summary) */
+.sws-featured-product-grid .wc-block-components-product-summary {
+  padding: 0 32px;
+  margin: 0;
+  color: color-mix(in srgb, var(--wp--preset--color--contrast, #000) 55%, transparent);
+  line-height: 1.5;
+}
+
+.sws-featured-product-grid .wc-block-components-product-summary p{
+    margin: 0;
+}
+
+/* Price */
+.sws-featured-product-grid .wc-block-components-product-price {
+  padding: 0 16px 12px;
+  font-weight: 700;
+  color: var(--wp--preset--color--contrast, #111);
+}
+
+/* Button */
+.sws-featured-product-grid .wc-block-components-product-button {
+  padding: 0 16px 16px;
+  margin-top: auto; /* keep button anchored to the bottom inside the card */
+}
+.sws-featured-product-grid .wc-block-components-product-button .wp-block-button__link {
+  border-radius: 4px;
+}
+
+/* Optional: improve focus visibility for accessibility */
+.sws-featured-product-grid .wp-block-post-title a,
+.sws-featured-product-grid .wc-block-components-product-button .wp-block-button__link {
+  outline-offset: 3px;
+}
+
+.sws-featured-product-grid .wc-block-components-product-button .wp-block-button__link {
+    text-transform: uppercase;
+    font-size: 0.66rem;
+    font-weight: 700;
+}
