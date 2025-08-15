@@ -1,0 +1,66 @@
+# WordPress wp-content specific .gitignore
+
+# Uploads directory (media files)
+uploads/
+
+# Cache directories
+cache/
+*/cache/
+
+# Third-party plugins (exclude all)
+plugins/*/
+
+# Themes (exclude all except frost and frost-child)
+themes/*/
+!themes/frost/
+!themes/frost-child/
+
+# Backup files
+*.bak
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node modules (if using build tools in themes/plugins)
+node_modules/
+npm-debug.log*
+
+# Build artifacts
+*.min.css
+*.min.js
+/themes/*/assets/dist/
+/themes/*/build/
+/plugins/*/assets/dist/
+/plugins/*/build/
+
+# WordPress debug logs
+debug.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Advanced Custom Fields Pro (if using)
+plugins/advanced-custom-fields-pro/
+
+mu-plugins/wp-migrate-db-pro-compatibility.php
+
+# Common premium plugins (uncomment as needed)
+# plugins/gravityforms/
+# plugins/wp-rocket/
+# plugins/wpml-*/
+
+image-references
