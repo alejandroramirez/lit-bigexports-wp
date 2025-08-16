@@ -52,14 +52,6 @@ add_action('enqueue_block_editor_assets', 'bigexporter_enqueue_editor_styles');
 
 // Add custom functions below this line
 
-/**
- * Disable automatic pattern discovery
- */
-function bigexporter_disable_pattern_discovery()
-{
-    remove_theme_support('block-patterns');
-}
-add_action('after_setup_theme', 'bigexporter_disable_pattern_discovery');
 
 /**
  * Register custom block patterns
@@ -74,121 +66,58 @@ function bigexporter_register_patterns()
         );
     }
 
-    // Manually register the pattern if auto-discovery isn't working
-    if (function_exists('register_block_pattern')) {
-        $pattern_file = get_stylesheet_directory() . '/patterns/featured-products-4-col.php';
-        if (file_exists($pattern_file)) {
-            ob_start();
-            include $pattern_file;
-            $pattern_content = ob_get_clean();
+    // Auto-register all patterns from the patterns directory
+    $patterns_dir = get_stylesheet_directory() . '/patterns/';
 
-            // Extract the pattern from the PHP file
-            if (preg_match('/<!-- wp:group.*?<!-- \/wp:group -->/s', $pattern_content, $matches)) {
-                register_block_pattern(
-                    'bigexporter/featured-products-4-col',
-                    array(
-                        'title'         => __('Featured Products 4 Column', 'bigexporter'),
-                        'description'   => __('A 4-column grid displaying featured products with Big Exporter styling', 'bigexporter'),
-                        'content'       => $matches[0],
-                        'categories'    => array('woocommerce', 'featured'),
-                        'keywords'      => array('products', 'featured', 'grid', 'woocommerce'),
-                        'blockTypes'    => array('woocommerce/product-collection'),
-                    )
-                );
+    if (is_dir($patterns_dir)) {
+        $pattern_files = array_merge(
+            glob($patterns_dir . '*.html'),
+            glob($patterns_dir . '*.php')
+        );
+
+        foreach ($pattern_files as $pattern_file) {
+            $pattern_content = file_get_contents($pattern_file);
+
+            // Parse pattern headers (support both PHP and HTML comment styles)
+            $headers = array();
+
+            // Try PHP-style comments first
+            if (preg_match('#/\*\*(.*?)\*/#s', $pattern_content, $matches)) {
+                $header_lines = explode("\n", trim($matches[1]));
+                foreach ($header_lines as $line) {
+                    $line = trim(str_replace('*', '', $line));
+                    if (strpos($line, ':') !== false) {
+                        list($key, $value) = explode(':', $line, 2);
+                        $headers[trim($key)] = trim($value);
+                    }
+                }
+                // Remove PHP header and get content after closing tag
+                $pattern_html = preg_replace('#^<\?php.*?\?>\s*#s', '', $pattern_content);
             }
-        }
-    }
-
-    // Register 5-column pattern the same way
-    if (function_exists('register_block_pattern')) {
-        $pattern_file_5col = get_stylesheet_directory() . '/patterns/featured-products-5-col.php';
-        if (file_exists($pattern_file_5col)) {
-            ob_start();
-            include $pattern_file_5col;
-            $pattern_content_5col = ob_get_clean();
-
-            if (preg_match('/<!-- wp:group.*?<!-- \/wp:group -->/s', $pattern_content_5col, $matches)) {
-                register_block_pattern(
-                    'bigexporter/featured-products-5-col',
-                    array(
-                        'title'         => __('Featured Products 5 Column', 'bigexporter'),
-                        'description'   => __('A 5-column grid displaying featured products with Big Exporter styling', 'bigexporter'),
-                        'content'       => $matches[0],
-                        'categories'    => array('woocommerce', 'featured'),
-                        'keywords'      => array('products', 'featured', 'grid', 'woocommerce'),
-                        'blockTypes'    => array('woocommerce/product-collection'),
-                    )
-                );
+            // Try HTML-style comments
+            elseif (preg_match('/<!--\s*(.*?)\s*-->/s', $pattern_content, $matches)) {
+                $header_lines = explode("\n", trim($matches[1]));
+                foreach ($header_lines as $line) {
+                    if (strpos($line, ':') !== false) {
+                        list($key, $value) = explode(':', $line, 2);
+                        $headers[trim($key)] = trim($value);
+                    }
+                }
+                // Remove HTML header comment
+                $pattern_html = preg_replace('/<!--\s*.*?\s*-->\s*/s', '', $pattern_content);
+            } else {
+                $pattern_html = $pattern_content;
             }
-        }
 
-        // Header pattern is auto-discovered from patterns directory
-    }
-
-    // Register grid featured product pattern
-    if (function_exists('register_block_pattern')) {
-        $pattern_file_grid = get_stylesheet_directory() . '/patterns/featured-products-grid.php';
-        if (file_exists($pattern_file_grid)) {
-            ob_start();
-            include $pattern_file_grid;
-            $pattern_content_grid = ob_get_clean();
-
-            if (preg_match('/<!-- wp:group.*?<!-- \/wp:group -->/s', $pattern_content_grid, $matches)) {
+            // Register the pattern
+            if (isset($headers['Slug']) && function_exists('register_block_pattern')) {
                 register_block_pattern(
-                    'bigexporter/featured-products-grid',
+                    $headers['Slug'],
                     array(
-                        'title'         => __('Featured Products Grid', 'bigexporter'),
-                        'description'   => __('A 3-column grid displaying featured products with Big Exporter styling', 'bigexporter'),
-                        'content'       => $matches[0],
-                        'categories'    => array('woocommerce', 'featured'),
-                        'keywords'      => array('products', 'featured', 'grid', 'woocommerce'),
-                        'blockTypes'    => array('woocommerce/product-collection'),
-                    )
-                );
-            }
-        }
-    }
-
-    // Register header patterns
-    if (function_exists('register_block_pattern')) {
-        // Register header default pattern
-        $pattern_file_header = get_stylesheet_directory() . '/patterns/bigexporter-header-default.php';
-        if (file_exists($pattern_file_header)) {
-            ob_start();
-            include $pattern_file_header;
-            $pattern_content_header = ob_get_clean();
-
-            if (preg_match('/<!-- wp:group.*?<!-- \/wp:group -->/s', $pattern_content_header, $matches)) {
-                register_block_pattern(
-                    'bigexporter/header-default',
-                    array(
-                        'title'         => __('Big Exporter v2', 'bigexporter'),
-                        'description'   => __('Default header with logo, navigation, and WooCommerce account/cart', 'bigexporter'),
-                        'content'       => $matches[0],
-                        'categories'    => array('header'),
-                        'keywords'      => array('header', 'navigation', 'logo'),
-                        'blockTypes'    => array('core/template-part/header'),
-                    )
-                );
-            }
-        }
-
-        // Register header intro pattern
-        $pattern_file_intro = get_stylesheet_directory() . '/patterns/bigexporter-header-intro.php';
-        if (file_exists($pattern_file_intro)) {
-            ob_start();
-            include $pattern_file_intro;
-            $pattern_content_intro = ob_get_clean();
-
-            if (preg_match('/<!-- wp:group.*?<!-- \/wp:group -->/s', $pattern_content_intro, $matches)) {
-                register_block_pattern(
-                    'bigexporter/intro-default',
-                    array(
-                        'title'         => __('Big Exporter Intro', 'bigexporter'),
-                        'description'   => __('Hero section with Big Exporter branding and call-to-action buttons', 'bigexporter'),
-                        'content'       => $matches[0],
-                        'categories'    => array('content'),
-                        'keywords'      => array('hero', 'intro', 'call-to-action'),
+                        'title'       => isset($headers['Title']) ? $headers['Title'] : pathinfo($pattern_file, PATHINFO_FILENAME),
+                        'content'     => trim($pattern_html),
+                        'categories'  => isset($headers['Categories']) ? array_map('trim', explode(',', $headers['Categories'])) : array('bigexporter'),
+                        'description' => isset($headers['Description']) ? $headers['Description'] : '',
                     )
                 );
             }

@@ -3,7 +3,7 @@
 /**
  * Title: Big Exporter
  * Slug: bigexporter/header-default
- * Categories: header
+ * Categories: header, bigexporter
  * Block Types: core/template-part/header
  */
 ?>

@@ -13,7 +13,7 @@ plugins/*/
 # Themes (exclude all except frost and frost-child)
 themes/*/
 !themes/frost/
-!themes/frost-child/
+!themes/bigexporter/
 
 # Backup files
 *.bak
@@ -64,3 +64,4 @@ mu-plugins/wp-migrate-db-pro-compatibility.php
 # plugins/wpml-*/
 
 image-references
+themes/bigexporter
