@@ -64,6 +64,21 @@
           "color": "#666666",
           "name": "Dark Gray",
           "slug": "dark-gray"
+        },
+        {
+          "color": "#f59e0b",
+          "name": "Accent Orange",
+          "slug": "accent-orange"
+        },
+        {
+          "color": "#10b981",
+          "name": "Accent Green",
+          "slug": "accent-green"
+        },
+        {
+          "color": "#0369a1",
+          "name": "Dark Blue",
+          "slug": "dark-blue"
         }
       ]
     },
