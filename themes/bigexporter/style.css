@@ -183,3 +183,19 @@ Text Domain: bigexporter
     margin-right: 10px;
     border-radius: 12px;
 }
+
+/* Responsive Grid Layout for bigexport-sale-collection */
+@media (max-width: 900px) {
+    .bigexport-sale-collection.wp-block-woocommerce-product-collection {
+        --wp--style--unstable-gallery-gap: var(--wp--preset--spacing--20);
+    }
+    .bigexport-sale-collection .wp-block-woocommerce-product-template {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+@media (max-width: 540px) {
+    .bigexport-sale-collection .wp-block-woocommerce-product-template {
+        grid-template-columns: 1fr !important;
+    }
+}
