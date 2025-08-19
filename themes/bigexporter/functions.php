@@ -52,35 +52,56 @@ add_action('enqueue_block_editor_assets', 'bigexporter_enqueue_editor_styles');
 
 // Add custom functions below this line
 /* Read More button on product archives */
-add_filter('woocommerce_loop_add_to_cart_link', 'custom_read_more_button_archive', 10, 2);
+// add_filter('woocommerce_loop_add_to_cart_link', 'custom_read_more_button_archive', 10, 2);
 
-function custom_read_more_button_archive($button, $product)
-{
-    if (is_product()) return $button; // Don't affect single product pages
+// function custom_read_more_button_archive($button, $product)
+// {
+//     if (is_product()) return $button; // Don't affect single product pages
 
-    $url = get_permalink($product->get_id());
-    return '<a href="' . esc_url($url) . '" class="button read-more-button">Read More</a>';
-}
+//     $url = get_permalink($product->get_id());
+//     return '<a href="' . esc_url($url) . '" class="button read-more-button">Read More</a>';
+// }
 
 /* buy now button */
-add_action('woocommerce_after_add_to_cart_button', 'custom_buy_now_single_button');
-function custom_buy_now_single_button()
+// add_action('woocommerce_after_add_to_cart_button', 'custom_buy_now_single_button');
+// function custom_buy_now_single_button()
+// {
+//     global $product;
+
+//     if (! $product->is_purchasable() || ! $product->is_in_stock() || ! $product->is_type('simple')) {
+//         return;
+//     }
+
+//     $checkout_url = wc_get_checkout_url();
+//     $product_id = $product->get_id();
+
+//     $url = add_query_arg(array(
+//         'add-to-cart' => $product_id,
+//         'quantity'    => 1
+//     ), $checkout_url);
+
+//     echo '<a href="' . esc_url($url) . '" class="button buy-now-button" style="margin-left:10px;">Buy Now</a>';
+// }
+
+/* Add product summary after title on shop page */
+add_action('woocommerce_after_shop_loop_item_title', 'bigexporter_add_product_summary_after_title', 1);
+function bigexporter_add_product_summary_after_title()
 {
     global $product;
 
-    if (! $product->is_purchasable() || ! $product->is_in_stock() || ! $product->is_type('simple')) {
+    // Only show on shop/archive pages, not single product pages
+    if (is_product()) {
         return;
     }
 
-    $checkout_url = wc_get_checkout_url();
-    $product_id = $product->get_id();
+    // Get product short description
+    $short_description = $product->get_short_description();
 
-    $url = add_query_arg(array(
-        'add-to-cart' => $product_id,
-        'quantity'    => 1
-    ), $checkout_url);
-
-    echo '<a href="' . esc_url($url) . '" class="button buy-now-button" style="margin-left:10px;">Buy Now</a>';
+    if (!empty($short_description)) {
+        echo '<div class="woocommerce-product-summary-archive">';
+        echo '<p>' . wp_kses_post($short_description) . '</p>';
+        echo '</div>';
+    }
 }
 
 
